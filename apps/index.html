@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The apps — Open Suite</title>
+  <meta name="description" content="Short screen recordings of every Open Suite app: mail, calendar, chat, video meetings, files, documents, spreadsheets, presentations and search.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      --ink: #102033;
+      --muted: #4d6278;
+      --line: #c9def4;
+      --blue: #1269e8;
+      --orange: #ff5a1f;
+      --nav: #071c2f;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #f7fbff;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(7, 28, 47, 0.96); color: #dbe7f3; }
+    .nav .wrap { align-items: center; display: flex; height: 68px; justify-content: space-between; gap: 16px; }
+    .brand { align-items: center; color: #fff; display: flex; font-weight: 900; gap: 10px; white-space: nowrap; }
+    .mark { background: var(--orange); color: var(--nav); display: grid; font-size: 18px; font-weight: 950; height: 34px; place-items: center; width: 34px; }
+    .links { align-items: center; display: flex; gap: 28px; font-weight: 750; }
+    .links a { color: #dbe7f3; }
+    .links a:hover, .links a[aria-current] { color: #fff; }
+    .links .btn { min-height: 40px; padding: 8px 16px; }
+    .btn { align-items: center; background: #fff; border: 1px solid var(--line); color: var(--ink); display: inline-flex; font-weight: 850; justify-content: center; min-height: 48px; padding: 13px 18px; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.dark { background: var(--nav); border-color: var(--nav); color: #fff; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .eyebrow { color: var(--blue); font-size: 13px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .top { background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%); padding: 64px 0 36px; }
+    h1 { font-size: 52px; letter-spacing: -1.6px; line-height: 1.05; margin: 14px 0; }
+    .lead { color: var(--muted); font-size: 19px; margin: 0 0 26px; max-width: 680px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+    .jump a { background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 750; padding: 6px 14px; }
+    .jump a:hover { border-color: var(--blue); color: var(--blue); }
+
+    .app { padding: 56px 0; scroll-margin-top: 68px; }
+    .app:nth-child(even) { background: #eaf4ff; }
+    .app .wrap { align-items: center; display: grid; gap: 48px; grid-template-columns: 1.55fr 1fr; }
+    .app:nth-child(even) .wrap { grid-template-columns: 1fr 1.55fr; }
+    .app:nth-child(even) .frame { order: 2; }
+    .app h2 { font-size: 34px; letter-spacing: -0.6px; line-height: 1.1; margin: 8px 0 12px; }
+    .app p { color: var(--muted); font-size: 17px; margin: 0 0 14px; }
+    .app ul { color: var(--muted); margin: 0; padding-left: 18px; }
+    .app li { margin: 4px 0; }
+    .frame { background: #fff; border: 1px solid #b9d3ee; border-radius: 10px; box-shadow: 0 24px 60px rgba(18, 55, 91, 0.16); overflow: hidden; }
+    .clip { aspect-ratio: 1440 / 900; background: #f3f6fa; height: auto; object-fit: cover; width: 100%; }
+
+    .cta { background: var(--nav); color: #fff; padding: 64px 0; }
+    .cta .wrap { align-items: center; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+    .cta h2 { font-size: 32px; margin: 0 0 6px; }
+    .cta p { color: #b9cde2; margin: 0; }
+    .footer { background: #061524; color: #9db2c8; padding: 42px 0; }
+    .footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+    .footer a { color: #dbe7f3; }
+
+    @media (max-width: 900px) {
+      .app .wrap, .app:nth-child(even) .wrap { gap: 22px; grid-template-columns: 1fr; }
+      .app:nth-child(even) .frame { order: 0; }
+      .links { gap: 18px; }
+      .links a.opt { display: none; }
+      h1 { font-size: 40px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .top { padding: 40px 0 28px; }
+      h1 { font-size: 32px; letter-spacing: -0.8px; }
+      .lead { font-size: 16px; }
+      .app { padding: 40px 0; }
+      .app h2 { font-size: 26px; }
+      .app p { font-size: 16px; }
+      .links a:not(.btn) { display: none; }
+      .actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="mark">O</span>Open Suite</a>
+      <div class="links">
+        <a href="/apps/" aria-current="page">Apps</a>
+        <a class="opt" href="/#compare">Compare</a>
+        <a class="opt" href="/#run">Hosting</a>
+        <a href="https://docs.opensuite.online/">Docs</a>
+        <a class="opt" href="https://github.com/open-suite/opensuite-saas">GitHub</a>
+        <a class="btn primary" href="https://office.demo.opensuite.online/">Try it</a>
+      </div>
+    </div>
+  </nav>
+  <header class="top">
+    <div class="wrap">
+      <div class="eyebrow">Every app, recorded on the live demo</div>
+      <h1>Watch each app at work.</h1>
+      <p class="lead">Each recording is a few seconds of real work in the demo organisation, with pauses trimmed. They all share one sign-in, one design and one search box.</p>
+      <nav class="jump" aria-label="Apps on this page">
+        <a href="#mail">Mail</a><a href="#calendar">Calendar</a><a href="#chat">Chat</a><a href="#meet">Meet</a><a href="#files">Files</a><a href="#docs">Docs</a><a href="#sheets">Sheets</a><a href="#slides">Slides</a><a href="#search">Search</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="app" id="mail">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="metadata" poster="/video/mail.jpg" width="1440" height="900" aria-label="Opening a mail thread and writing a reply"><source src="/video/mail.mp4" type="video/mp4"><source src="/video/mail.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Mail</div>
+          <h2>Threads you can read at a glance.</h2>
+          <p>Replies stay grouped with the messages they answer. The reply window floats beside the thread, so you can quote and check as you write.</p>
+          <ul><li>Folders, stars, search and filters</li><li>Push delivery, on your own domain</li><li>Shared group inboxes</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="calendar">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/calendar.jpg" width="1440" height="900" aria-label="Moving through calendar views and opening an event"><source src="/video/calendar.mp4" type="video/mp4"><source src="/video/calendar.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Calendar</div>
+          <h2>Your week, and the call link in every meeting.</h2>
+          <p>Day, week, month and agenda views. Events carry their own meeting room, so joining is one click from the event or the home screen.</p>
+          <ul><li>Repeating events and invitations</li><li>Colleagues' free and busy times</li><li>Reminders as notifications</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="chat">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/chat.jpg" width="1440" height="900" aria-label="Replying in a group chat"><source src="/video/chat.mp4" type="video/mp4"><source src="/video/chat.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Chat</div>
+          <h2>Talk to the team, then call them.</h2>
+          <p>Direct messages and groups with files, images and unread counts. The Meet button turns the conversation into a call.</p>
+          <ul><li>Share files from Files without uploading again</li><li>Everyone in your organisation, already listed</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="meet">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/meet.jpg" width="1440" height="900" aria-label="Starting a meeting and opening the room"><source src="/video/meet.mp4" type="video/mp4"><source src="/video/meet.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Meet</div>
+          <h2>Video calls with permanent room links.</h2>
+          <p>Start a call now or keep a room for a weekly meeting. Guests join from a link, without an account.</p>
+          <ul><li>Screen sharing from the browser</li><li>Background blur and virtual backgrounds, computed on your own device</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="files">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/files.jpg" width="1440" height="900" aria-label="Browsing a shared folder and previewing a file"><source src="/video/files.mp4" type="video/mp4"><source src="/video/files.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Files</div>
+          <h2>Every file in one place, including the ones from mail.</h2>
+          <p>Folders, previews, trash, and sharing with colleagues or by public link. Attachments you save from mail land here too.</p>
+          <ul><li>List and grid views</li><li>Previews for PDFs and images</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="docs">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/docs.jpg" width="1440" height="900" aria-label="Commenting on a sentence in a document"><source src="/video/docs.mp4" type="video/mp4"><source src="/video/docs.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Docs</div>
+          <h2>Write together, review in the margin.</h2>
+          <p>Live co-editing with colleagues' cursors, comments and @mentions, suggested changes and a full version history.</p>
+          <ul><li>Word and OpenDocument import and export</li><li>Print or save as PDF</li><li>Keeps working offline</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="sheets">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/sheets.jpg" width="1440" height="900" aria-label="Changing a value and adding a formula in a spreadsheet with a chart"><source src="/video/sheets.mp4" type="video/mp4"><source src="/video/sheets.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Sheets</div>
+          <h2>Change a number, and everything that depends on it follows.</h2>
+          <p>Formulas, formatting, charts, filters and several sheets per file, with live cursors when colleagues are in it too.</p>
+          <ul><li>Opens and saves Excel files</li><li>Charts update as you type</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="slides">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/slides.jpg" width="1440" height="900" aria-label="Moving through slides in a presentation"><source src="/video/slides.mp4" type="video/mp4"><source src="/video/slides.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Slides</div>
+          <h2>Presentations with notes, themes and a presenter view.</h2>
+          <p>Layouts and themes keep the deck consistent; speaker notes sit under each slide and appear in the presenter view.</p>
+          <ul><li>Opens and saves PowerPoint files</li><li>Transitions and full-screen presenting</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="app" id="search">
+      <div class="wrap">
+        <div class="frame"><video class="clip" data-play muted loop playsinline preload="none" poster="/video/search.jpg" width="1440" height="900" aria-label="Searching across mail, documents and chat"><source src="/video/search.mp4" type="video/mp4"><source src="/video/search.webm" type="video/webm"></video></div>
+        <div>
+          <div class="eyebrow">Search</div>
+          <h2>One box that finds it, wherever it lives.</h2>
+          <p>Search people, mail, chat, files and the text inside documents at once. Press / or ⌘K from anywhere.</p>
+          <ul><li>Results appear as you type</li><li>Keyboard only, if you like</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>Try it yourself.</h2><p>The demo organisation is open to everyone and resets every morning.</p></div>
+      <div class="actions"><a class="btn primary" href="https://office.demo.opensuite.online/">Open the live demo</a><a class="btn" href="/">Back to the home page</a></div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="wrap">
+      <div>Open Suite. Your whole office in one fast app.</div>
+      <div><a href="/">Home</a> · <a href="https://office.demo.opensuite.online/">Try it</a> · <a href="https://docs.opensuite.online/">Docs</a> · <a href="https://github.com/open-suite/opensuite-saas">GitHub</a></div>
+    </div>
+  </footer>
+  <script src="/clips.js" defer></script>
+</body>
+</html>

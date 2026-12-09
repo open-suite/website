@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open Suite — your whole office in one fast app</title>
-  <meta name="description" content="Open Suite is a European, open-source office suite: mail, calendar, chat, video meetings, files, documents, spreadsheets and presentations in one app with one sign-in.">
+  <meta name="description" content="Open Suite is a European, open-source office suite: mail, calendar, chat, video meetings, files, documents, spreadsheets and presentations in one app with one sign-in. Hosted in the EU or on your own server.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/video/tour.jpg" fetchpriority="high">
   <style>
     :root {
       --ink: #102033;
@@ -16,22 +17,26 @@
       --blue: #1269e8;
       --orange: #ff5a1f;
       --nav: #071c2f;
+      --green: #12805c;
+      --amber: #b86a00;
       --max: 1180px;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--ink);
       background: #f7fbff;
       line-height: 1.55;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    img, video { display: block; max-width: 100%; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
     .nav { position: sticky; top: 0; z-index: 10; background: rgba(7, 28, 47, 0.96); color: #dbe7f3; }
-    .nav .wrap { align-items: center; display: flex; height: 68px; justify-content: space-between; }
-    .brand { align-items: center; color: #fff; display: flex; font-weight: 900; gap: 10px; }
+    .nav .wrap { align-items: center; display: flex; height: 68px; justify-content: space-between; gap: 16px; }
+    .brand { align-items: center; color: #fff; display: flex; font-weight: 900; gap: 10px; white-space: nowrap; }
     .mark { background: var(--orange); color: var(--nav); display: grid; font-size: 18px; font-weight: 950; height: 34px; place-items: center; width: 34px; }
     .links { align-items: center; display: flex; gap: 28px; font-weight: 750; }
     .links a { color: #dbe7f3; }
@@ -42,47 +47,86 @@
     .links .btn.primary { color: #fff; }
     .btn.dark { background: var(--nav); border-color: var(--nav); color: #fff; }
     .btn:hover { transform: translateY(-2px); }
-    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-    .hero { background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%); }
-    .hero .wrap { padding-bottom: 72px; padding-top: 72px; }
-    .copy { margin: 0 auto 48px; max-width: 820px; text-align: center; }
+    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
     .eyebrow { color: var(--blue); font-size: 13px; font-weight: 900; letter-spacing: 0.09em; text-transform: uppercase; }
-    h1 { font-size: 64px; letter-spacing: -2px; line-height: 1.03; margin: 18px 0; }
-    .lead { color: var(--muted); font-size: 20px; margin: 0 auto 28px; max-width: 680px; }
     .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-    .copy .actions { justify-content: center; }
     .small { color: var(--muted); font-size: 14px; margin-top: 14px; }
-    .shot { background: #fff; border: 1px solid #b9d3ee; box-shadow: 0 30px 80px rgba(18, 55, 91, 0.2); padding: 10px; }
+
+    /* Screen recordings sit in a plain browser-like frame. */
+    .frame { background: #fff; border: 1px solid #b9d3ee; border-radius: 10px; box-shadow: 0 30px 80px rgba(18, 55, 91, 0.18); overflow: hidden; }
+    .frame .bar { align-items: center; background: #eef3f9; border-bottom: 1px solid #d6e3f1; display: flex; gap: 6px; height: 30px; padding: 0 12px; }
+    .frame .bar i { background: #c9d6e4; border-radius: 50%; display: block; height: 10px; width: 10px; }
+    .frame .bar span { background: #fff; border: 1px solid #d6e3f1; border-radius: 6px; color: #6a7f95; font-size: 12px; margin-left: 10px; overflow: hidden; padding: 1px 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .clip { aspect-ratio: 1440 / 900; background: #f3f6fa; height: auto; object-fit: cover; width: 100%; }
+
+    .hero { background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%); }
+    .hero .wrap { padding-bottom: 80px; padding-top: 72px; }
+    .copy { margin: 0 auto 44px; max-width: 820px; text-align: center; }
+    h1 { font-size: 64px; letter-spacing: -2px; line-height: 1.03; margin: 18px 0; }
+    .lead { color: var(--muted); font-size: 20px; margin: 0 auto 28px; max-width: 660px; }
+    .copy .actions { justify-content: center; }
+
     .section { padding: 92px 0; scroll-margin-top: 68px; }
     .section.dark { background: var(--nav); color: #fff; }
+    .section.tint { background: #eaf4ff; }
     .head { margin-bottom: 38px; max-width: 760px; }
     .head.center { margin-left: auto; margin-right: auto; text-align: center; }
     .head h2 { font-size: 42px; letter-spacing: -0.8px; line-height: 1.12; margin: 10px 0; }
     .head p { color: var(--muted); font-size: 18px; margin: 0; }
     .dark .head p { color: #b9cde2; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
-    .card { background: #fff; border: 1px solid var(--line); padding: 26px; }
-    .card b { display: block; font-size: 19px; margin: 0 0 8px; }
-    .card p { color: var(--muted); font-size: 15px; margin: 0; }
+
+    /* Showcase: a list of apps beside the playing recording. */
+    .show { align-items: start; display: grid; gap: 40px; grid-template-columns: 340px 1fr; }
+    .tabs { display: grid; gap: 8px; }
+    .tab { background: transparent; border: 1px solid transparent; border-radius: 10px; color: var(--ink); cursor: pointer; font: inherit; overflow: hidden; padding: 16px 18px 18px; position: relative; text-align: left; }
+    .tab:hover { background: #fff; border-color: var(--line); }
+    .tab b { display: block; font-size: 20px; }
+    .tab span { color: var(--muted); display: block; font-size: 15px; margin-top: 4px; }
+    .tab[aria-selected="true"] { background: #fff; border-color: var(--line); box-shadow: 0 10px 30px rgba(18, 55, 91, 0.08); }
+    .tab[aria-selected="true"] b { color: var(--blue); }
+    .tab .prog { background: var(--blue); bottom: 0; height: 3px; left: 0; position: absolute; transform: scaleX(0); transform-origin: left; width: 100%; }
+    .panel[hidden] { display: none; }
+    .panel p.cap { display: none; }
+
     .numbers { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
     .number { border-top: 4px solid var(--orange); padding-top: 18px; }
     .number strong { display: block; font-size: 52px; font-weight: 950; letter-spacing: -2px; line-height: 1; }
     .number span { color: #c7d7e8; display: block; margin-top: 10px; }
     .note { color: #9db2c8; font-size: 13px; margin-top: 30px; }
-    .split { align-items: center; display: grid; gap: 54px; grid-template-columns: 0.85fr 1.15fr; }
-    .split.flip { grid-template-columns: 1.15fr 0.85fr; }
-    .proofs { display: grid; gap: 12px; margin-top: 28px; }
-    .proof { align-items: flex-start; display: flex; gap: 12px; }
-    .proof::before { color: var(--blue); content: "✓"; font-weight: 950; }
-    .proof b { display: block; }
-    .proof span { color: var(--muted); font-size: 15px; }
-    .ways { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+
+    /* Comparison grid. */
+    .cmp { background: #fff; border: 1px solid var(--line); border-collapse: collapse; table-layout: fixed; width: 100%; }
+    .cmp th, .cmp td { border-bottom: 1px solid #e1ecf8; padding: 14px 14px; text-align: left; vertical-align: top; }
+    .cmp thead th { background: #f4f8fd; font-size: 15px; font-weight: 850; vertical-align: bottom; }
+    .cmp thead th.us { background: var(--blue); color: #fff; }
+    .cmp tbody th { font-size: 15px; font-weight: 750; }
+    .cmp thead th:first-child { width: 25%; }
+    .cmp td.us { background: #eef5ff; }
+    .cmp td small { color: var(--muted); display: block; font-size: 13px; line-height: 1.4; margin-top: 4px; }
+    .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+    .v { align-items: center; border-radius: 50%; display: inline-flex; font-size: 14px; font-weight: 900; height: 24px; justify-content: center; width: 24px; }
+    .v.y { background: #dff3ea; color: var(--green); }
+    .v.p { background: #fdf0d9; color: var(--amber); }
+    .v.n { background: #f1f3f6; color: #8a99aa; }
+    .key { color: var(--muted); display: flex; flex-wrap: wrap; font-size: 14px; gap: 18px; margin-top: 16px; }
+    .key span { align-items: center; display: inline-flex; gap: 8px; }
+    .sr { clip: rect(0 0 0 0); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+    .short { display: none; }
+
+    .more { align-items: center; display: grid; gap: 36px; grid-template-columns: 1fr 1fr; }
+    .thumbs { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); }
+    .thumbs a { background: #fff; border: 1px solid var(--line); border-radius: 8px; display: block; font-size: 14px; font-weight: 800; overflow: hidden; }
+    .thumbs a:hover { border-color: var(--blue); }
+    .thumbs img { aspect-ratio: 1440 / 900; height: auto; object-fit: cover; width: 100%; }
+    .thumbs a span { display: block; padding: 6px 10px; }
+
+    .ways { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
     .way { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; padding: 30px; }
     .way.main { border-top: 6px solid var(--blue); }
     .way h3 { font-size: 24px; margin: 0; }
     .way p { color: var(--muted); margin: 0; }
     .way ul { color: var(--muted); margin: 0; padding-left: 18px; }
-    .way .btn { margin-top: auto; }
+    .way .btn { margin-top: auto; align-self: flex-start; }
     .cta { background: #eef6ff; }
     .cta-box { align-items: center; background: #fff; border: 1px solid var(--line); display: grid; gap: 24px; grid-template-columns: 1fr auto; padding: 44px; }
     .cta h2 { font-size: 34px; margin: 0 0 8px; }
@@ -90,21 +134,52 @@
     .footer { background: #061524; color: #9db2c8; padding: 42px 0; }
     .footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
     .footer a { color: #dbe7f3; }
+
     @media (max-width: 980px) {
-      .split, .split.flip, .cta-box, .ways { grid-template-columns: 1fr; }
-      .split.flip .shot { order: -1; }
-      h1 { font-size: 44px; }
-      .grid, .numbers { grid-template-columns: 1fr 1fr; }
-      .links a:not(.btn) { display: none; }
+      h1 { font-size: 44px; letter-spacing: -1px; }
+      .head h2 { font-size: 34px; }
+      .links { gap: 18px; }
+      .links a.opt { display: none; }
+      .show { gap: 18px; grid-template-columns: 1fr; }
+      .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+      .tab { flex: 0 0 auto; padding: 10px 16px 12px; }
+      .tab b { font-size: 16px; }
+      .tab span { display: none; }
+      .panel p.cap { color: var(--muted); display: block; margin: 14px 2px 0; }
+      .numbers { grid-template-columns: 1fr 1fr; }
+      .more, .ways, .cta-box { grid-template-columns: 1fr; }
+      .cmp td small { display: none; }
+      .cmp th, .cmp td { padding: 12px 8px; }
+      .cmp td { text-align: center; }
+      .cmp thead th:first-child { width: 34%; }
     }
     @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 0 16px; }
+      .hero .wrap { padding-top: 44px; padding-bottom: 52px; }
+      h1 { font-size: 36px; }
+      .lead { font-size: 17px; }
       .actions .btn { width: 100%; }
       .section { padding: 60px 0; }
-      .number strong { font-size: 40px; }
+      .head h2 { font-size: 28px; }
+      .head p { font-size: 16px; }
+      .number strong { font-size: 36px; }
+      .frame .bar { height: 22px; }
+      .frame .bar span { display: none; }
+      .links a:not(.btn) { display: none; }
+      .long { display: none; }
+      .short { display: inline; }
+      .cmp thead th { font-size: 12px; }
+      .cmp tbody th { font-size: 13px; }
+      .cmp th, .cmp td { padding: 10px 4px; }
+      .cmp tbody th { padding-left: 10px; hyphens: auto; }
+      .cmp thead th:first-child { width: 38%; }
+      .v { height: 22px; width: 22px; font-size: 12px; }
+      .cta-box { padding: 26px; }
+      .thumbs { grid-template-columns: repeat(2, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
@@ -113,10 +188,11 @@
     <div class="wrap">
       <a class="brand" href="/"><span class="mark">O</span>Open Suite</a>
       <div class="links">
-        <a href="#apps">Apps</a>
-        <a href="#run">Hosting</a>
+        <a href="/apps/">Apps</a>
+        <a class="opt" href="#compare">Compare</a>
+        <a class="opt" href="#run">Hosting</a>
         <a href="https://docs.opensuite.online/">Docs</a>
-        <a href="https://github.com/open-suite/opensuite-saas">GitHub</a>
+        <a class="opt" href="https://github.com/open-suite/opensuite-saas">GitHub</a>
         <a class="btn primary" href="https://office.demo.opensuite.online/">Try it</a>
       </div>
     </div>
@@ -126,34 +202,55 @@
       <div class="copy">
         <div class="eyebrow">A European, open-source office suite</div>
         <h1>Your whole office in one fast app.</h1>
-        <p class="lead">Mail, calendar, chat, video meetings, files, documents, spreadsheets and presentations. One sign-in, one look, one search box, and every screen opens before you notice it loading.</p>
+        <p class="lead">Mail, calendar, chat, video calls, files, documents, spreadsheets and slides. One sign-in, one search box, and screens that open before you notice them loading.</p>
         <div class="actions">
-          <a class="btn primary" href="https://office.demo.opensuite.online/">Try it free</a>
-          <a class="btn" href="https://github.com/open-suite/opensuite-saas">View the source</a>
+          <a class="btn primary" href="https://office.demo.opensuite.online/">Try the live demo</a>
+          <a class="btn" href="/apps/">Watch every app</a>
         </div>
-        <div class="small">Create an organisation in under a minute. No card, no sales call.</div>
+        <div class="small">The demo is a real organisation. Click around; it resets every morning.</div>
       </div>
-      <div class="shot"><img src="/shots/home.png" alt="The Open Suite home screen with today's agenda, recent documents, inbox and conversations"></div>
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>office.demo.opensuite.online</span></div>
+        <video class="clip" autoplay muted loop playsinline preload="metadata" poster="/video/tour.jpg" width="1440" height="900" aria-label="Moving between home, mail, calendar, a document and a spreadsheet in Open Suite">
+          <source src="/video/tour.mp4" type="video/mp4">
+          <source src="/video/tour.webm" type="video/webm">
+        </video>
+      </div>
     </div>
   </header>
   <main>
-    <section class="section" id="apps">
+    <section class="section" id="tour">
       <div class="wrap">
-        <div class="head center">
-          <div class="eyebrow">Everything a team uses every day</div>
-          <h2>Eight apps that are really one.</h2>
-          <p>They share one design, one account and one search, so moving from an email to a document to a call never feels like changing products.</p>
+        <div class="head">
+          <div class="eyebrow">Recorded on the live demo</div>
+          <h2>See the work, not a feature list.</h2>
+          <p>Each clip is a real screen recording of the live demo, with pauses trimmed.</p>
         </div>
-        <div class="grid">
-          <div class="card"><b>Mail</b><p>Conversations, folders, search, attachments and push delivery, on your own domain.</p></div>
-          <div class="card"><b>Calendar</b><p>Day, week, month and agenda views, repeating events, invitations, colleagues' free and busy times.</p></div>
-          <div class="card"><b>Chat</b><p>Direct and group conversations with files, images, unread counts and a one-click call.</p></div>
-          <div class="card"><b>Meet</b><p>Permanent room links, guests without accounts, screen sharing, background blur and virtual backgrounds.</p></div>
-          <div class="card"><b>Files</b><p>Folders, previews, trash, and sharing with colleagues or by public link.</p></div>
-          <div class="card"><b>Docs</b><p>Live co-editing, comments, suggestions, version history, and Word import and export.</p></div>
-          <div class="card"><b>Sheets</b><p>Formulas, formatting, charts, several sheets and live cursors. Opens and saves Excel files.</p></div>
-          <div class="card"><b>Slides</b><p>Layouts, themes, speaker notes and a presenter view. Opens and saves PowerPoint files.</p></div>
-          <div class="card"><b>Search and admin</b><p>One box finds people, mail, files, documents and their contents. Admins manage people and domains in the same app.</p></div>
+        <div class="show">
+          <div class="tabs" role="tablist" aria-label="Apps">
+            <button class="tab" role="tab" id="t-mail" aria-controls="p-mail" aria-selected="true"><b>Mail</b><span>Open a thread, reply in a window that keeps the conversation in view.</span><i class="prog"></i></button>
+            <button class="tab" role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false" tabindex="-1"><b>Docs</b><span>Select a sentence and ask a colleague about it in the margin.</span><i class="prog"></i></button>
+            <button class="tab" role="tab" id="t-sheets" aria-controls="p-sheets" aria-selected="false" tabindex="-1"><b>Sheets</b><span>Change a number and watch the totals and the chart follow.</span><i class="prog"></i></button>
+            <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1"><b>Chat</b><span>Answer the team, then start a call from the same screen.</span><i class="prog"></i></button>
+          </div>
+          <div>
+            <div class="panel" role="tabpanel" id="p-mail" aria-labelledby="t-mail">
+              <div class="frame"><video class="clip" data-play muted playsinline preload="metadata" poster="/video/mail.jpg" width="1440" height="900"><source src="/video/mail.mp4" type="video/mp4"><source src="/video/mail.webm" type="video/webm"></video></div>
+              <p class="cap">Open a thread, reply in a window that keeps the conversation in view.</p>
+            </div>
+            <div class="panel" role="tabpanel" id="p-docs" aria-labelledby="t-docs" hidden>
+              <div class="frame"><video class="clip" data-play muted playsinline preload="none" poster="/video/docs.jpg" width="1440" height="900"><source src="/video/docs.mp4" type="video/mp4"><source src="/video/docs.webm" type="video/webm"></video></div>
+              <p class="cap">Select a sentence and ask a colleague about it in the margin.</p>
+            </div>
+            <div class="panel" role="tabpanel" id="p-sheets" aria-labelledby="t-sheets" hidden>
+              <div class="frame"><video class="clip" data-play muted playsinline preload="none" poster="/video/sheets.jpg" width="1440" height="900"><source src="/video/sheets.mp4" type="video/mp4"><source src="/video/sheets.webm" type="video/webm"></video></div>
+              <p class="cap">Change a number and watch the totals and the chart follow.</p>
+            </div>
+            <div class="panel" role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
+              <div class="frame"><video class="clip" data-play muted playsinline preload="none" poster="/video/chat.jpg" width="1440" height="900"><source src="/video/chat.mp4" type="video/mp4"><source src="/video/chat.webm" type="video/webm"></video></div>
+              <p class="cap">Answer the team, then start a call from the same screen.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -173,32 +270,107 @@
         <div class="note">Median timings measured from South Africa to a server in Finland.</div>
       </div>
     </section>
-    <section class="section">
-      <div class="wrap split">
+    <section class="section" id="compare">
+      <div class="wrap">
         <div class="head">
-          <div class="eyebrow">Real work, together</div>
-          <h2>Write, calculate and present in the same place you talk.</h2>
-          <p>Documents, spreadsheets and presentations are first-class parts of the suite, not separate products opened in another tab.</p>
-          <div class="proofs">
-            <div class="proof"><div><b>Live co-editing</b><span>See colleagues' cursors as they type, in documents, sheets and slides.</span></div></div>
-            <div class="proof"><div><b>Review like you already do</b><span>Comments, suggested changes and a full version history.</span></div></div>
-            <div class="proof"><div><b>Office files in and out</b><span>Import and export Word, Excel and PowerPoint, or print to PDF.</span></div></div>
-          </div>
+          <div class="eyebrow">How it compares</div>
+          <h2>The modern suites are not yours. The one you own is not modern.</h2>
+          <p>Google and Microsoft are polished but only run on their servers. LibreOffice is open and local but a desktop program with no mail, chat or calls. Open Suite is the one that ticks every row.</p>
         </div>
-        <div class="shot"><img src="/shots/docs.png" alt="A document open in Open Suite with comments beside the text"></div>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">Feature</span></th>
+              <th scope="col"><span class="long">Google Workspace</span><span class="short">Google</span></th>
+              <th scope="col"><span class="long">Microsoft 365</span><span class="short">M365</span></th>
+              <th scope="col"><span class="long">LibreOffice</span><span class="short">Libre&shy;Office</span></th>
+              <th scope="col" class="us">Open Suite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Modern web app</th>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Browser first.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Web versions do less than the desktop apps.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Desktop program; Collabora Online adds a browser version.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>One web app, installable on phones.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Instant screens, works offline</th>
+              <td><span class="v p" aria-label="Partly">~</span><small>Screens wait for the server; offline needs setting up per app.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Desktop apps work offline; the web apps do not.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Runs locally.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>Data kept on the device; 31 ms to a usable screen.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Polished for everyday users</th>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Simple and familiar.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Familiar, though crowded.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Dated menus and dialogs.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>One design across every app.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Real-time co-editing</th>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Docs, Sheets, Slides.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Files stored in OneDrive or SharePoint.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Only through Collabora Online.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>Live cursors in documents, sheets and slides.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Mail, calendar, chat and video in one product</th>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Gmail, Calendar, Chat, Meet.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Outlook and Teams.</small></td>
+              <td><span class="v n" aria-label="No">✕</span><small>Documents only.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>All in one app, one search.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Open source</th>
+              <td><span class="v n" aria-label="No">✕</span><small>Proprietary.</small></td>
+              <td><span class="v n" aria-label="No">✕</span><small>Proprietary.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>MPL licence.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>AGPL licence, all of it.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Runs on your own server</th>
+              <td><span class="v n" aria-label="No">✕</span><small>Google's cloud only.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Exchange and SharePoint Server only; Teams and the web apps are cloud only.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Installs on each computer; server editing needs Collabora Online.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>One command on an ordinary Linux server.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">Data under EU control</th>
+              <td><span class="v p" aria-label="Partly">~</span><small>EU data regions, but a US company under the CLOUD Act.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>EU Data Boundary, but a US company under the CLOUD Act.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>Files stay on your computers.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>Hosted in the EU, or on your own machine.</small></td>
+            </tr>
+            <tr>
+              <th scope="row">No lock-in, open file formats</th>
+              <td><span class="v p" aria-label="Partly">~</span><small>Exports Office files; native files only open in Google.</small></td>
+              <td><span class="v p" aria-label="Partly">~</span><small>Office formats are everywhere, but the services are not portable.</small></td>
+              <td><span class="v y" aria-label="Yes">✓</span><small>OpenDocument by default, reads Office files.</small></td>
+              <td class="us"><span class="v y" aria-label="Yes">✓</span><small>Word, Excel and PowerPoint in and out; move servers at will.</small></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="key" aria-hidden="true"><span><i class="v y">✓</i>Yes</span><span><i class="v p">~</i>Partly</span><span><i class="v n">✕</i>No</span></div>
       </div>
     </section>
-    <section class="section" style="background:#eaf4ff">
-      <div class="wrap split flip">
-        <div class="shot"><img src="/shots/chat.png" alt="A chat conversation in Open Suite with a Meet button at the top"></div>
-        <div class="head">
-          <div class="eyebrow">Meetings and chat built in</div>
-          <h2>From a message to a call in one click.</h2>
-          <p>Every calendar event and every conversation can become a meeting. Guests join from a link without an account.</p>
-          <div class="proofs">
-            <div class="proof"><div><b>Private backgrounds</b><span>Blur and virtual backgrounds are computed on your own device, not on a server.</span></div></div>
-            <div class="proof"><div><b>Screen sharing</b><span>Share a window or the whole screen from the browser.</span></div></div>
-          </div>
+    <section class="section tint">
+      <div class="wrap more">
+        <div class="head" style="margin:0">
+          <div class="eyebrow">Every app, recorded</div>
+          <h2>Watch each app at work.</h2>
+          <p>Calendar, Meet, Files, Slides and Search get their own recordings too: a booked meeting, a room with guests, a folder of shared work, a presentation, and one box that finds all of it.</p>
+          <div class="actions" style="margin-top:24px"><a class="btn primary" href="/apps/">Watch all the demos</a></div>
+        </div>
+        <div class="thumbs">
+          <a href="/apps/#calendar"><img src="/video/calendar.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>Calendar</span></a>
+          <a href="/apps/#meet"><img src="/video/meet.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>Meet</span></a>
+          <a href="/apps/#files"><img src="/video/files.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>Files</span></a>
+          <a href="/apps/#slides"><img src="/video/slides.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>Slides</span></a>
+          <a href="/apps/#search"><img src="/video/search.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>Search</span></a>
+          <a href="/apps/#mail"><img src="/video/mail.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"><span>Mail</span></a>
         </div>
       </div>
     </section>
@@ -230,11 +402,6 @@
             </ul>
             <a class="btn" href="https://docs.opensuite.online/it/">Read the install guide</a>
           </div>
-          <div class="way">
-            <h3>Classic</h3>
-            <p>Our earlier distribution assembles Nextcloud, La Suite Meet and Docs, Grist, Element and Keycloak on Kubernetes, for organisations that need those products by name.</p>
-            <a class="btn" href="/classic/">About Open Suite Classic</a>
-          </div>
         </div>
       </div>
     </section>
@@ -250,8 +417,9 @@
   <footer class="footer">
     <div class="wrap">
       <div>Open Suite. Your whole office in one fast app.</div>
-      <div><a href="https://office.demo.opensuite.online/">Try it</a> · <a href="https://docs.opensuite.online/">Docs</a> · <a href="https://github.com/open-suite/opensuite-saas">GitHub</a> · <a href="/classic/">Classic</a></div>
+      <div><a href="/apps/">Apps</a> · <a href="https://office.demo.opensuite.online/">Try it</a> · <a href="https://docs.opensuite.online/">Docs</a> · <a href="https://github.com/open-suite/opensuite-saas">GitHub</a></div>
     </div>
   </footer>
+  <script src="/clips.js" defer></script>
 </body>
 </html>
